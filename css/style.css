@@ -1,0 +1,213 @@
+/* 全局变量定义 */
+:root {
+    --bg-milk: #FDFBF7;
+    --man-black: #1A1A1A;
+    --jelly-pink: #FFB7C5;
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.05);
+    --shadow-active: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+[v-cloak] { display: none; }
+
+body {
+    background-color: var(--bg-milk);
+    color: var(--man-black);
+    font-family: -apple-system, sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+.view-container {
+    padding: env(safe-area-inset-top) 20px 100px;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+/* 首页样式 */
+.home-header {
+    text-align: center;
+    padding: 40px 0;
+}
+
+.home-header h1 {
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    margin: 0;
+}
+
+.home-header p {
+    font-size: 14px;
+    opacity: 0.4;
+    margin-top: 8px;
+}
+
+/* 曼喵格子布局 */
+.cat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.cat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s;
+}
+
+.cat-card {
+    background: white;
+    border-radius: 24px;
+    padding: 15px;
+    box-shadow: var(--shadow-soft);
+    border: 2px solid transparent;
+    transition: all 0.3s;
+}
+
+.cat-item img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+}
+
+.cat-item span {
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: bold;
+    opacity: 0.6;
+}
+
+.cat-item.selected .cat-card {
+    border-color: var(--man-black);
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-active);
+}
+
+.cat-item.selected span {
+    opacity: 1;
+}
+
+/* 数据总览入口 */
+.overview-entry {
+    margin-top: 30px;
+    background: white;
+    border-radius: 20px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: var(--shadow-soft);
+}
+
+.overview-entry img {
+    width: 50px;
+    border-radius: 12px;
+}
+
+.overview-entry span {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* 底部按钮 */
+.home-footer {
+    position: fixed;
+    bottom: 40px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.start-btn {
+    background: var(--man-black);
+    color: white;
+    border: none;
+    padding: 16px 60px;
+    border-radius: 50px;
+    font-weight: 900;
+    font-size: 16px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    transition: all 0.3s;
+}
+
+.start-btn:disabled {
+    background: #E0E0E0;
+    box-shadow: none;
+}
+
+/* 训练页 Swiper 样式 */
+.training-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.cat-swiper {
+    padding: 20px 0 40px;
+}
+
+.swiper-slide {
+    width: 70%; /* 实现 GIF 中那种露出两边的效果 */
+    transition: transform 0.3s;
+}
+
+.cat-focus-card {
+    background: white;
+    border-radius: 30px;
+    padding: 20px;
+    box-shadow: var(--shadow-active);
+}
+
+.cat-focus-card img {
+    width: 100%;
+}
+
+.swiper-slide-active {
+    transform: scale(1.05);
+}
+
+/* 动作清单 */
+.exercise-item {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 15px;
+    box-shadow: var(--shadow-soft);
+}
+
+.move-info h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.move-info p {
+    font-size: 12px;
+    opacity: 0.3;
+    margin: 5px 0 15px;
+}
+
+.move-inputs {
+    display: flex;
+    gap: 10px;
+}
+
+.move-inputs input {
+    flex: 1;
+    border: none;
+    background: #F5F5F5;
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.move-inputs button {
+    background: var(--man-black);
+    color: white;
+    border: none;
+    width: 44px;
+    border-radius: 12px;
+}

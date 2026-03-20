@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>曼喵身材塑造器</title>
+    <link rel="icon" href="assets/img/favicon.png" type="image/png">
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+</head>
+<body>
+    <div id="app" v-cloak>
+        <audio id="audio-tap" src="assets/audio/tap.wav"></audio>
+        <audio id="audio-swipe" src="assets/audio/swipe.wav"></audio>
+        <audio id="audio-cheers" src="assets/audio/cheers.wav"></audio>
+
+        <main v-if="currentView === 'home'" class="view-container">
+            <header class="home-header">
+                <h1>曼喵身材塑造器</h1>
+                <p>今天想练哪里喵？(最多选2个)</p>
+            </header>
+
+            <div class="cat-grid">
+                <div v-for="cat in catList" 
+                     :key="cat.id" 
+                     class="cat-item" 
+                     :class="{ selected: isSelected(cat.id) }"
+                     @click="toggleSelect(cat)">
+                    <div class="cat-card">
+                        <img :src="'assets/img/cats/' + cat.img" :alt="cat.name">
+                    </div>
+                    <span>{{ cat.name }}</span>
+                </div>
+            </div>
+
+            <div class="overview-entry" @click="goToOverview">
+                <img src="assets/img/cats/cat-sleep.jpg" alt="总览">
+                <span>曼喵成长轨迹</span>
+            </div>
+
+            <footer class="home-footer">
+                <button :disabled="selectedCats.length === 0" 
+                        class="start-btn" 
+                        @click="startTraining">
+                    开启曼喵特训
+                </button>
+            </footer>
+        </main>
+
+        <main v-if="currentView === 'training'" class="view-container training-view">
+            <nav class="training-nav">
+                <button @click="backToHome">← 返回</button>
+                <div class="training-title">特训中</div>
+                <div style="width: 40px;"></div>
+            </nav>
+
+            <div class="swiper-container cat-swiper">
+                <div class="swiper-wrapper">
+                    <div v-for="cat in selectedCats" :key="cat.id" class="swiper-slide">
+                        <div class="cat-focus-card">
+                            <img :src="'assets/img/cats/' + cat.img" :alt="cat.name">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="exercise-container">
+                <div class="exercise-list">
+                    <div v-for="move in currentExercises" :key="move" class="exercise-item">
+                        <div class="move-info">
+                            <h3>{{ move }}</h3>
+                            <p>上次记录: 15kg / 12次</p>
+                        </div>
+                        <div class="move-inputs">
+                            <input type="number" placeholder="kg">
+                            <input type="number" placeholder="reps">
+                            <button @click="logSet">✓</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
